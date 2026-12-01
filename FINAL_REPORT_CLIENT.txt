@@ -1,0 +1,34 @@
+=== OPERATION COMPASS FINAL REPORT ===
+Name: MIRABUENO JHON CARLO M.
+GitHub username: Cael
+
+Analyst host: kali
+Lab IP: x.x.x.x fd17:625c:f037:2:1a98:30e6:b0f8:3dc2 
+Gateway: x.x.x.x
+Target: scanme.nmap.org
+Target IP: x.x.x.x
+--- Open ports ---
+--- HTTP headers ---
+HTTP/1.1 200 OK
+Date: Tue, 01 Dec 2026 06:13:23 GMT
+Server: Apache/2.4.7 (Ubuntu)
+Accept-Ranges: bytes
+Vary: Accept-Encoding
+--- Packets captured ---
+20
+--- Decoded flag ---
+FLAG{Kali_Linux_Master}
+=== END ===
+
+
+Discussion questions:
+
+1.Quietest: curl -I, because it sent one request that looks like a normal visit. Noisiest: nmap -sV, because it probed many ports and sent version probes to each open one.
+
+2.They match: both report Apache 2.4.7 on Ubuntu. curl trusts what the server announces about itself, while nmap fingerprints the service, so nmap still works if the header is faked.
+
+3.Many SYN packets from one IP to many ports on 45.33.32.156 within seconds. Closed ports answer with RST, and the open ports (22, 80, 9929, 31337) answer with SYN-ACK.
+
+4.Base64 is encoding, not encryption. It uses no key, so anyone can decode it instantly, just as you did with the flag.
+
+5.ARP uses Layer 2 broadcasts, which routers don't forward. It only reaches 192.168.56.0/24, not remote hosts like scanme.nmap.org.
